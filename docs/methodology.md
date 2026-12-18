@@ -1,5 +1,8 @@
-# SRM-Quantum-Computing-Club-AI-ML-2nd-year-task
-This Python performs the following Functions on the provided data set
+# Methodology
+
+This document describes what `stock_price_pipeline.py` does, step by step.
+
+The script performs the following Functions on the provided data set
 Data Preprocessing
 1. Cleaning the Dataset:
 

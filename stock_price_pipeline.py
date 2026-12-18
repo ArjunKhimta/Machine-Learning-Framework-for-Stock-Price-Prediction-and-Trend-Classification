@@ -1,3 +1,4 @@
+import os
 import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestRegressor, RandomForestClassifier
@@ -5,7 +6,9 @@ from sklearn.svm import SVC
 from sklearn.metrics import mean_absolute_error, accuracy_score, precision_score, recall_score, f1_score
 from sklearn.metrics import mean_squared_error
 
-data = pd.read_csv("/Users/arjunkhimta/Downloads/nifty_500.csv")
+DATA_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "nifty_500.csv")
+
+data = pd.read_csv(DATA_PATH)
 
 data['Change'] = pd.to_numeric(data['Change'], errors='coerce')
 data['Percentage Change'] = pd.to_numeric(data['Percentage Change'], errors='coerce')
@@ -29,7 +32,7 @@ rf_regressor.fit(X_train_reg, y_train_reg)
 
 y_pred_reg = rf_regressor.predict(X_test_reg)
 
-rmse_reg = mean_squared_error(y_test_reg, y_pred_reg, squared=False)
+rmse_reg = mean_squared_error(y_test_reg, y_pred_reg) ** 0.5
 mae_reg = mean_absolute_error(y_test_reg, y_pred_reg)
 
 print(f"Regression Results:\nRMSE: {rmse_reg}\nMAE: {mae_reg}")
